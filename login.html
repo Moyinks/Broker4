@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NexTrade | Secure Access</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); }
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .tabs {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4px;
+            border-radius: 12px;
+            display: flex;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab.active { background: var(--primary); color: white; shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+
+        .form-group { text-align: left; margin-bottom: 1rem; }
+        .label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted); }
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #334155;
+            padding: 12px 12px 12px 40px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .input:focus { border-color: var(--primary); }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.9; transform: scale(0.98); }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <span>NexTrade</span>
+        </div>
+        <p class="subtitle">Institutional-Grade Crypto Brokerage</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('login')">Sign In</button>
+            <button class="tab" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label class="label">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" class="input" placeholder="name@company.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="label">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" class="input" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn" id="loginBtn">Secure Sign In</button>
+        </form>
+
+        <form id="signupForm" class="hidden">
+            <div class="form-group">
+                <label class="label">Full Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signupName" class="input" placeholder="John Doe" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="label">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signupEmail" class="input" placeholder="name@company.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="label">Create Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-shield-alt"></i>
+                    <input type="password" id="signupPassword" class="input" placeholder="Min. 8 characters" required>
+                </div>
+            </div>
+            <button type="submit" class="btn" id="signupBtn">Create Portfolio</button>
+        </form>
+
+        <div id="errorMsg" class="error-msg"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+
+    <script>
+        // GLOBAL SCOPE INITIALIZATION
+        // Renamed variable to 'authClient' to avoid conflict with 'supabase' library or other globals
+        let authClient;
+
+        try {
+            if (window.CONFIG) {
+                authClient = window.supabase.createClient(
+                    window.CONFIG.SUPABASE_CONFIG.url,
+                    window.CONFIG.SUPABASE_CONFIG.anonKey
+                );
+            } else {
+                console.error('Config missing. Check config.js');
+                showError('System Configuration Missing');
+            }
+        } catch (e) {
+            console.error('Supabase init failed', e);
+        }
+
+        // --- 1. TAB LOGIC (Exposed to Window) ---
+        window.switchTab = function(tab) {
+            // Update Tab Styles
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            // Use event.currentTarget to be safe
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+
+            // Toggle Forms
+            if (tab === 'login') {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('signupForm').classList.add('hidden');
+            } else {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('signupForm').classList.remove('hidden');
+            }
+            hideError();
+        };
+
+        // --- 2. LOGIN HANDLER ---
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('loginBtn');
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                if(!authClient) return showError('System Error: Client not ready');
+
+                setLoading(btn, true);
+                hideError();
+
+                const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+
+                if (error) {
+                    showError(error.message);
+                    setLoading(btn, false);
+                } else {
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+
+        // --- 3. SIGNUP HANDLER ---
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('signupBtn');
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const fullName = document.getElementById('signupName').value;
+
+                if(!authClient) return showError('System Error: Client not ready');
+
+                setLoading(btn, true);
+                hideError();
+
+                // A. Sign Up
+                const { data: authData, error: authError } = await authClient.auth.signUp({
+                    email,
+                    password,
+                    options: { data: { full_name: fullName } }
+                });
+
+                if (authError) {
+                    showError(authError.message);
+                    setLoading(btn, false);
+                    return;
+                }
+
+                // B. Create Profile Row (If Signup Successful)
+                if (authData.user) {
+                    const { error: profileError } = await authClient.from('profiles').insert([{
+                        id: authData.user.id,
+                        full_name: fullName,
+                        wallet_balance: 0
+                    }]);
+                    
+                    if (profileError) {
+                        console.error('Profile creation failed:', profileError);
+                        // Continue anyway, it might be handled by triggers or lazy load
+                    }
+                    
+                    alert('Account created! Please sign in.');
+                    window.switchTab('login');
+                    // Reset inputs
+                    document.getElementById('signupEmail').value = '';
+                    document.getElementById('signupPassword').value = '';
+                    setLoading(btn, false);
+                }
+            });
+        }
+
+        // --- HELPERS ---
+        function setLoading(btn, isLoading) {
+            if (isLoading) {
+                btn.dataset.text = btn.innerText;
+                btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Processing...';
+                btn.disabled = true;
+            } else {
+                btn.innerText = btn.dataset.text || 'Submit';
+                btn.disabled = false;
+            }
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('errorMsg');
+            el.style.display = 'block';
+            el.innerText = msg;
+        }
+
+        function hideError() {
+            const el = document.getElementById('errorMsg');
+            if (el) el.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
